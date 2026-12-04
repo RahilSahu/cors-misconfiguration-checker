@@ -22,6 +22,19 @@ responses.
   `api.example.com.evil.com` or `evilapi.example.com`
 - A preflight request carrying custom headers from an attacker origin
 
+## Installation
+
+There is nothing to install. Clone the repository and run the script
+with Python 3.9 or newer:
+
+```bash
+git clone https://github.com/RahilSahu/cors-misconfiguration-checker.git
+cd cors-misconfiguration-checker
+```
+
+The tool uses only the Python standard library, so there are no
+third-party packages to add and no virtual environment to manage.
+
 ## Usage
 
 ```bash
@@ -63,6 +76,41 @@ python3 -m unittest discover -s tests
 ## Responsible use
 
 Only test applications you own or are authorised to test.
+
+## Output
+
+Plain text by default: one block per finding with a severity label
+(for example [CRITICAL]), the Origin that was sent, the response
+headers the server returned, and what the result means, as in the
+example above. With `--json`, the report is printed as a JSON object
+with the URL, the worst severity and the findings.
+
+## Project structure
+
+```text
+cors_check.py                the tool itself, one self-contained file
+tests/test_cors_check.py     offline unit tests, run in CI on every push
+CONTRIBUTING.md              how to propose a change
+SECURITY.md                  how to report a security issue in this tool
+LICENSE                      MIT license
+```
+
+## Development
+
+The ground rules live in CONTRIBUTING.md: Python 3.9 or newer,
+standard library only (pull requests must not add dependencies), all
+tests passing, and new behaviour covered by new tests. The same test
+command runs in GitHub Actions on every push and pull request through
+`.github/workflows/tests.yml`, on Python 3.12. To report a security
+issue in the tool itself, follow SECURITY.md instead of opening a
+public issue.
+
+## Author
+
+Rahil Sahu, Penetration Tester and Application Security Engineer.
+
+- GitHub: [@RahilSahu](https://github.com/RahilSahu)
+- Portfolio: https://rahilsahu-portfolio.netlify.app
 
 ## License
 
