@@ -1,0 +1,33 @@
+# CORS Misconfiguration Checker
+
+> A zero-dependency Python tool that probes a URL with a battery of hostile Origin headers and tells you, in plain language, whether the CORS policy can be abused.
+
+## What it does
+
+CORS mistakes are one of the most common findings in web and API assessments. The dangerous pattern is simple: the server reflects any Origin it receives and also sends Access-Control-Allow-Credentials: true, so every website a logged-in user visits can read that user's authenticated API responses. This tool tests for that pattern and its variants, rates each finding, and explains how to fix it.
+
+## Key features
+
+- Arbitrary origin reflection, with and without credentials
+- Wildcard Access-Control-Allow-Origin combined with credentials
+- Trusting the null origin, trusting subdomains of the target, and prefix or suffix lookalike hosts such as api.example.com.evil.com
+- A preflight request carrying custom headers from an attacker origin
+- Plain-language findings with severity, JSON output, and exit code 1 when a critical or high finding is present
+
+## Who it is for
+
+Application security engineers and penetration testers checking CORS policy during web and API assessments. Only test systems you own or are authorised to test.
+
+## Tech stack
+
+Python 3.9 or newer, standard library only. License: MIT.
+
+## Links
+
+- Repository: https://github.com/RahilSahu/cors-misconfiguration-checker
+
+## Author
+Rahil Sahu, Penetration Tester and Application Security Engineer (4.8 years, TeamLease RegTech). Expertise: application security, VAPT, cloud security (AWS and Azure), AI security and LLM security, API security, OWASP.
+- Portfolio: https://rahilsahu-portfolio.netlify.app
+- GitHub: https://github.com/RahilSahu
+- LinkedIn: https://www.linkedin.com/in/rahilsahu
