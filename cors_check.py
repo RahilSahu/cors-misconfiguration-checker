@@ -69,16 +69,19 @@ def classify(url: str, origin_sent: str, acao: str | None, acac: str | None,
     if acao is None:
         return None
     credentials = (acac or "").strip().lower() == "true"
-    acao_clean = acao.strip()
+    # Some servers send several origins in one header, comma separated.
+    # Check every listed value: a list that contains the attacker origin
+    # trusts it just as much as a single reflected value does.
+    acao_values = [v.strip() for v in acao.split(",") if v.strip()]
 
-    if origin_sent == "null" and acao_clean == "null":
+    if origin_sent == "null" and "null" in acao_values:
         severity = "high" if credentials else "medium"
         return Finding(test, origin_sent, severity,
                        "Server trusts the null origin. Sandboxed iframes, redirects and local files "
                        "all produce Origin: null, so this is attacker-controllable.",
                        acao, acac)
 
-    if acao_clean == "*":
+    if "*" in acao_values:
         if credentials:
             return Finding(test, origin_sent, "critical",
                            "Wildcard Access-Control-Allow-Origin with credentials allowed. "
@@ -88,7 +91,7 @@ def classify(url: str, origin_sent: str, acao: str | None, acac: str | None,
                        "Wildcard origin without credentials. Fine for public data, wrong for "
                        "anything user-specific.", acao, acac)
 
-    if acao_clean == origin_sent:
+    if origin_sent in acao_values:
         if credentials:
             return Finding(test, origin_sent, "critical",
                            "Server reflects an arbitrary Origin AND allows credentials. Any "

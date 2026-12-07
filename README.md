@@ -21,6 +21,9 @@ responses.
 - Prefix and suffix lookalike hosts, for example
   `api.example.com.evil.com` or `evilapi.example.com`
 - A preflight request carrying custom headers from an attacker origin
+- Multi-value `Access-Control-Allow-Origin` headers: every listed
+  origin is checked, so an attacker origin hiding in a list is still
+  flagged
 
 ## Installation
 
